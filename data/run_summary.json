@@ -1,0 +1,247 @@
+{
+  "parameters": {
+    "contamination": 0.01,
+    "lof_neighbors": 100,
+    "n_estimators": 200,
+    "seed": 42,
+    "min_group_size": 10,
+    "features": [
+      "Z_Crop",
+      "Z_CropState",
+      "Log_Area",
+      "Crop_Year"
+    ],
+    "inject_frac": 0.01
+  },
+  "cleaning_steps": [
+    {
+      "Step": "Raw file",
+      "Rows": 246091,
+      "Removed": 0,
+      "Note": "crop_yield_dataset.csv as supplied"
+    },
+    {
+      "Step": "Trim text columns, merge Paddy into Rice",
+      "Rows": 246091,
+      "Removed": 0,
+      "Note": "479 Paddy rows relabelled as Rice; no rows removed"
+    },
+    {
+      "Step": "Drop rows with missing Production",
+      "Rows": 242361,
+      "Removed": 3730,
+      "Note": ""
+    },
+    {
+      "Step": "Drop exact duplicate rows",
+      "Rows": 242066,
+      "Removed": 295,
+      "Note": "checked after the Paddy/Rice merge"
+    },
+    {
+      "Step": "Drop rows with Area <= 0",
+      "Rows": 242066,
+      "Removed": 0,
+      "Note": "Yield cannot be computed without area"
+    },
+    {
+      "Step": "Drop rows with negative Production",
+      "Rows": 242066,
+      "Removed": 0,
+      "Note": ""
+    },
+    {
+      "Step": "Drop aggregate rows",
+      "Rows": 241166,
+      "Removed": 900,
+      "Note": "Total foodgrain, Oilseeds total, Pulses total, Jute & mesta"
+    },
+    {
+      "Step": "Set aside zero-production rows",
+      "Rows": 237656,
+      "Removed": 3510,
+      "Note": "flagged by rule as Zero production; not scored by the models"
+    }
+  ],
+  "dataset": {
+    "rows_total": 241166,
+    "rows_modelled": 237656,
+    "rows_zero_production": 3510,
+    "states": 33,
+    "districts": 646,
+    "crops": 119,
+    "seasons": 6,
+    "year_min": 1997,
+    "year_max": 2015
+  },
+  "models": {
+    "if_flagged": 2377,
+    "lof_flagged": 2377,
+    "consensus": 432,
+    "either": 4322,
+    "jaccard": 0.0999537251272559,
+    "expected_overlap_if_independent": 23.774400814622815
+  },
+  "type_counts": {
+    "Zero production": 3510,
+    "Extreme but possible": 3445,
+    "Probable data-entry error": 877
+  },
+  "bias_checks": {
+    "corr_with_area": {
+      "Isolation Forest": {
+        "area": 0.0557661483424421,
+        "log_area": -0.01926709474180087
+      },
+      "LOF": {
+        "area": 0.10714997549723096,
+        "log_area": 0.01808948397338654
+      },
+      "Consensus": {
+        "area": 0.052911010419708394,
+        "log_area": -0.007274612498770919
+      }
+    },
+    "flagged_within_2x_of_crop_median": {
+      "Isolation Forest": 0.03828355069415229,
+      "LOF": 0.26798485485906604,
+      "Consensus": 0.05324074074074074
+    },
+    "coconut_flag_share": {
+      "Isolation Forest": 0.015329586101175269,
+      "LOF": 0.04649974450689831
+    }
+  },
+  "area_decile": [
+    {
+      "Decile": 1,
+      "Area_Min": 0.1,
+      "Area_Max": 14.0,
+      "Rows": 24141,
+      "IF_Rate": 0.02762934426908579,
+      "LOF_Rate": 0.017936290957292572,
+      "Consensus_Rate": 0.0059235325794291865
+    },
+    {
+      "Decile": 2,
+      "Area_Min": 14.2,
+      "Area_Max": 54.0,
+      "Rows": 23495,
+      "IF_Rate": 0.009363694403064482,
+      "LOF_Rate": 0.008299638220898064,
+      "Consensus_Rate": 0.0016599276441796127
+    },
+    {
+      "Decile": 3,
+      "Area_Min": 54.25,
+      "Area_Max": 134.0,
+      "Rows": 23693,
+      "IF_Rate": 0.006921875659477483,
+      "LOF_Rate": 0.008145865867555818,
+      "Consensus_Rate": 0.0011817836491790825
+    },
+    {
+      "Decile": 4,
+      "Area_Min": 134.51,
+      "Area_Max": 300.0,
+      "Rows": 24675,
+      "IF_Rate": 0.0059979736575481255,
+      "LOF_Rate": 0.006443768996960486,
+      "Consensus_Rate": 0.0006889564336372847
+    },
+    {
+      "Decile": 5,
+      "Area_Min": 300.24,
+      "Area_Max": 626.0,
+      "Rows": 22827,
+      "IF_Rate": 0.005695010294826303,
+      "LOF_Rate": 0.005213124808341,
+      "Consensus_Rate": 0.0004380777149866386
+    },
+    {
+      "Decile": 6,
+      "Area_Min": 627.0,
+      "Area_Max": 1323.0,
+      "Rows": 23764,
+      "IF_Rate": 0.005891264096953375,
+      "LOF_Rate": 0.004965494024574987,
+      "Consensus_Rate": 0.0006732873253661
+    },
+    {
+      "Decile": 7,
+      "Area_Min": 1324.0,
+      "Area_Max": 2990.0,
+      "Rows": 23768,
+      "IF_Rate": 0.00555368562773477,
+      "LOF_Rate": 0.005048805116122518,
+      "Consensus_Rate": 0.0007573207674183777
+    },
+    {
+      "Decile": 8,
+      "Area_Min": 2991.0,
+      "Area_Max": 7600.0,
+      "Rows": 23782,
+      "IF_Rate": 0.005718610713985367,
+      "LOF_Rate": 0.006643680094188882,
+      "Consensus_Rate": 0.0010932638129677907
+    },
+    {
+      "Decile": 9,
+      "Area_Min": 7601.0,
+      "Area_Max": 28039.0,
+      "Rows": 23745,
+      "IF_Rate": 0.008801853021688776,
+      "LOF_Rate": 0.011539271425563276,
+      "Consensus_Rate": 0.0016424510423247
+    },
+    {
+      "Decile": 10,
+      "Area_Min": 28041.0,
+      "Area_Max": 1020181.0,
+      "Rows": 23766,
+      "IF_Rate": 0.018135151056130606,
+      "LOF_Rate": 0.025582765294959186,
+      "Consensus_Rate": 0.004039383993940924
+    }
+  ],
+  "synthetic_test": {
+    "rows": 237656,
+    "injected": 2377,
+    "factor_range": [
+      5,
+      10
+    ],
+    "models": {
+      "Isolation Forest": {
+        "flagged": 2377,
+        "precision": 0.432477913336138,
+        "recall": 0.432477913336138,
+        "f1": 0.432477913336138,
+        "recall_multiplied": 0.48053024026512015,
+        "recall_divided": 0.38290598290598293,
+        "roc_auc": 0.9747153596856714,
+        "avg_precision": 0.3359482663869647
+      },
+      "LOF": {
+        "flagged": 2377,
+        "precision": 0.047959612957509466,
+        "recall": 0.047959612957509466,
+        "f1": 0.047959612957509466,
+        "recall_multiplied": 0.06628003314001657,
+        "recall_divided": 0.02905982905982906,
+        "roc_auc": 0.7751879421315504,
+        "avg_precision": 0.03281659287568936
+      },
+      "Consensus": {
+        "flagged": 298,
+        "precision": 0.19798657718120805,
+        "recall": 0.02482120319730753,
+        "f1": 0.04411214953271028,
+        "recall_multiplied": 0.028169014084507043,
+        "recall_divided": 0.021367521367521368,
+        "roc_auc": 0.9028769427947735,
+        "avg_precision": 0.09910940494180433
+      }
+    }
+  }
+}
